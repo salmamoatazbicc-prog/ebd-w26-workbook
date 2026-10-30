@@ -29,11 +29,23 @@
  * @param {number} price in EGP
  * @returns {void}
  */
+
 export function addProduct(name, price) {
-  // TODO: createElement for each piece, fill them in, append them together,
-  // then append the card to #list. Nothing appears until that last step.
-  throw new Error("addProduct is not written yet");
+  const card = document.createElement("li");
+  card.className = "card";
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const priceElement = document.createElement("p");
+  priceElement.className = "price";
+  priceElement.textContent = `${price} EGP`;
+
+  card.append(heading, priceElement);
+
+  document.querySelector("#list").append(card);
 }
+
 
 /**
  * Removes the card with that name, if there is one.
@@ -42,10 +54,19 @@ export function addProduct(name, price) {
  * @param {string} name
  * @returns {void}
  */
+
 export function removeProduct(name) {
-  // TODO: find the right card, then call .remove() on it.
-  throw new Error("removeProduct is not written yet");
+  const cards = Array.from(document.querySelectorAll(".card"));
+
+  const card = cards.find(
+    (card) => card.querySelector("h3").textContent === name
+  );
+
+  if (card) {
+    card.remove();
+  }
 }
+
 
 /**
  * Marks the card with that name as sold out, by adding the class `sold-out`.
@@ -54,20 +75,34 @@ export function removeProduct(name) {
  * @param {string} name
  * @returns {void}
  */
+
 export function markSoldOut(name) {
-  // TODO: find the card, then classList.add.
-  throw new Error("markSoldOut is not written yet");
+  const cards = Array.from(document.querySelectorAll(".card"));
+
+  const card = cards.find(
+    (card) => card.querySelector("h3").textContent === name
+  );
+
+  if (card) {
+    card.classList.add("sold-out");
+  }
 }
+
 
 /**
  * Removes every card from the list, leaving it empty.
  *
  * @returns {void}
  */
+
 export function clearProducts() {
-  // TODO: loop over all the cards and remove each one.
-  throw new Error("clearProducts is not written yet");
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach((card) => {
+    card.remove();
+  });
 }
+
 
 /**
  * Now you write the whole function.
@@ -90,4 +125,17 @@ export function clearProducts() {
  * Remember `export`.
  */
 
-// TODO: write wireButtons here.
+
+export function wireButtons() {
+  const addButton = document.querySelector("#add");
+  const resetButton = document.querySelector("#reset");
+
+  addButton.addEventListener("click", () => {
+    addProduct("Notebook", 45);
+  });
+
+  resetButton.addEventListener("click", () => {
+    clearProducts();
+  });
+}
+
